@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(99 102 241 / 0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgb(217 70 239 / 0.12), transparent 55%),
+    #020617;
+  color: #e2e8f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+::selection {
+  background: rgb(129 140 248 / 0.35);
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(51 65 85 / 0.7);
+    background: rgb(15 23 42 / 0.7);
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    color: #f1f5f9;
+    outline: none;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+  .field::placeholder {
+    color: #64748b;
+  }
+  .field:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.2);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      filter 150ms,
+      background-color 150ms,
+      color 150ms,
+      opacity 150ms;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+  .btn-ghost {
+    border: 1px solid rgb(51 65 85 / 0.8);
+    color: #cbd5e1;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: rgb(30 41 59 / 0.6);
+  }
+  .card {
+    border-radius: 1rem;
+    border: 1px solid rgb(148 163 184 / 0.12);
+    background: rgb(15 23 42 / 0.6);
+    backdrop-filter: blur(12px);
+  }
+}

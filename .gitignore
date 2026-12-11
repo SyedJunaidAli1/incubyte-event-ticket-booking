@@ -7,10 +7,14 @@ node_modules/
 .env
 .env.*
 !.env.example
+!.env.local.example
 
 # Build output
 dist/
 build/
+.next/
+out/
+next-env.d.ts
 coverage/
 *.log
 npm-debug.log*
