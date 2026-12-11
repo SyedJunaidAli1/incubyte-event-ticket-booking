@@ -1,0 +1,39 @@
+npm notice run ticket-booking-backend@1.0.0 npx
+npm notice run ^"jest^" --runInBand --coverage
+-----------------------|---------|----------|---------|---------|-------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------------|---------|----------|---------|---------|-------------------
+All files              |   95.57 |    84.61 |   97.29 |   97.42 |                   
+ src                   |     100 |      100 |     100 |     100 |                   
+  app.js               |     100 |      100 |     100 |     100 |                   
+ src/controllers       |   95.68 |    90.32 |     100 |   97.02 |                   
+  authController.js    |     100 |      100 |     100 |     100 |                   
+  bookingController.js |    92.5 |       95 |     100 |   94.44 | 49-50             
+  eventController.js   |   96.61 |    86.11 |     100 |   97.91 | 25                
+ src/middleware        |   88.67 |    81.25 |    87.5 |   91.66 |                   
+  auth.js              |   94.44 |       90 |     100 |     100 | 16                
+  errorHandler.js      |   82.14 |       75 |      75 |      84 | 23-25,43          
+  validate.js          |     100 |      100 |     100 |     100 |                   
+ src/models            |   97.22 |       50 |     100 |     100 |                   
+  Booking.js           |     100 |      100 |     100 |     100 |                   
+  Event.js             |     100 |      100 |     100 |     100 |                   
+  User.js              |   93.33 |       50 |     100 |     100 | 31                
+ src/routes            |     100 |      100 |     100 |     100 |                   
+  authRoutes.js        |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.js     |     100 |      100 |     100 |     100 |                   
+  eventRoutes.js       |     100 |      100 |     100 |     100 |                   
+ src/utils             |   88.88 |       40 |     100 |     100 |                   
+  AppError.js          |   83.33 |    33.33 |     100 |     100 | 6-10              
+  jwt.js               |     100 |       50 |     100 |     100 | 6                 
+ src/validators        |     100 |      100 |     100 |     100 |                   
+  auth.js              |     100 |      100 |     100 |     100 |                   
+  booking.js           |     100 |      100 |     100 |     100 |                   
+  event.js             |     100 |      100 |     100 |     100 |                   
+ tests                 |     100 |      100 |     100 |     100 |                   
+  helpers.js           |     100 |      100 |     100 |     100 |                   
+-----------------------|---------|----------|---------|---------|-------------------
+Test Suites: 6 passed, 6 total
+Tests:       66 passed, 66 total
+Snapshots:   0 total
+Time:        12.256 s
+Ran all test suites.
