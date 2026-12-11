@@ -123,11 +123,11 @@ describe('PUT /api/events/:id (admin only)', () => {
     const missing = await request(app)
       .put('/api/events/64b000000000000000000000')
       .set(auth(token))
-      .send({ name: 'X' });
+      .send({ name: 'Valid Name' });
     const malformed = await request(app)
       .put('/api/events/not-an-id')
       .set(auth(token))
-      .send({ name: 'X' });
+      .send({ name: 'Valid Name' });
 
     expect(missing.status).toBe(404);
     expect(malformed.status).toBe(400);
