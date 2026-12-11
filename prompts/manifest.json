@@ -1,0 +1,28 @@
+{
+  "tool": "OpenCode",
+  "model": "SubQ Savant 1.4 (opencode)",
+  "sessionId": "ses_d9b460097ffen0DReYE5bBfmRe",
+  "sessionTitle": "Incubyte apprenticeship assessment details",
+  "project": "Event Ticket Booking System - Incubyte Software Craftsperson Apprenticeship",
+  "exportedAt": "2026-12-11",
+  "source": "OpenCode local session store (SQLite tables session_message and session_part)",
+  "format": "JSONL",
+  "contentUnedited": true,
+  "credentialRedactions": [
+    "MongoDB connection password",
+    "JWT signing secret",
+    "seeded admin password"
+  ],
+  "files": [
+    {
+      "path": "opencode-session-01-messages.jsonl",
+      "records": 124,
+      "description": "Every message record of the session (user, assistant, synthetic, idle, model-switched)"
+    },
+    {
+      "path": "opencode-session-01-parts.jsonl",
+      "records": 309,
+      "description": "Every message part (text, reasoning, tool calls and tool results)"
+    }
+  ]
+}
