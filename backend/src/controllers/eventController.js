@@ -1,4 +1,5 @@
 const Event = require('../models/Event');
+const Booking = require('../models/Booking');
 const AppError = require('../utils/AppError');
 
 /** Escape user input before using it inside a RegExp. */
@@ -78,6 +79,8 @@ async function deleteEvent(req, res) {
   const event = await Event.findById(req.params.id);
   if (!event) throw new AppError('Event not found', 404);
 
+  // Remove dependent bookings so no booking points at a deleted event.
+  await Booking.deleteMany({ event: event._id });
   await event.deleteOne();
   res.status(204).send();
 }

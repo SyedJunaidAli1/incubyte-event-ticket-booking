@@ -1,6 +1,7 @@
 const request = require('supertest');
 const app = require('../src/app');
 const Event = require('../src/models/Event');
+const Booking = require('../src/models/Booking');
 const { createUser, createAdmin, eventPayload, DAY } = require('./helpers');
 
 const auth = (token) => ({ Authorization: `Bearer ${token}` });
@@ -143,6 +144,18 @@ describe('DELETE /api/events/:id (admin only)', () => {
 
     expect(res.status).toBe(204);
     expect(await Event.findById(event.id)).toBeNull();
+  });
+
+  it('removes the event’s bookings together with the event', async () => {
+    const { token } = await createAdmin();
+    const { token: userToken } = await createUser();
+    const event = await Event.create(eventPayload());
+    await request(app).post(`/api/events/${event.id}/book`).set(auth(userToken)).send({ tickets: 1 });
+
+    const res = await request(app).delete(`/api/events/${event.id}`).set(auth(token));
+
+    expect(res.status).toBe(204);
+    expect(await Booking.countDocuments({ event: event.id })).toBe(0);
   });
 
   it('forbids non-admin users', async () => {

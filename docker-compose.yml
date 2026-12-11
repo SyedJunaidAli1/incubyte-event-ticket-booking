@@ -1,0 +1,15 @@
+# Local MongoDB for development (optional if you use MongoDB Atlas).
+# Start with: docker compose up -d
+# Then set MONGODB_URI=mongodb://127.0.0.1:27017/ticket-booking in backend/.env
+services:
+  mongo:
+    image: mongo:7
+    container_name: ticket-booking-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
